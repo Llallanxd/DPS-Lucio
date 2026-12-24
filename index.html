@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — Gameplay Design</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0e1117; color: #e6edf3; max-width: 900px; margin: 40px auto; padding: 0 16px; }
+    .tabs { display: flex; gap: 8px; margin: 20px 0; flex-wrap: wrap; }
+    button { background: #161b22; color: #e6edf3; border: 1px solid #30363d; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+    button.active { background: #00ff87; color: #0e1117; font-weight: 700; border-color: #00ff87; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    code { background: #0e1117; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Cargando...</h1>
+  <p id="meta"></p>
+  <div class="tabs">
+    <button class="active" data-tab="role">Cambio de rol</button>
+    <button data-tab="versions">Versiones y códigos</button>
+    <button data-tab="abilities">Habilidades y perks</button>
+  </div>
+  <div id="content"></div>
+
+  <script>
+    let data;
+    const content = document.getElementById("content");
+    const buttons = [...document.querySelectorAll(".tabs button")];
+
+    function render(tab) {
+      buttons.forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      if (!data) return;
+
+      if (tab === "role") {
+        const r = data.role_shift_card;
+        content.innerHTML = `
+          <div class="card"><h3>Tesis</h3><p>${r.thesis}</p></div>
+          <div class="card"><h3>Problema resuelto</h3><p>${r.problem_solved}</p></div>
+          <div class="card"><h3>Packaging</h3><p>${r.packaging_note}</p></div>
+          <div class="card"><h3>Playtesting</h3><p>${r.playtest_status}</p></div>
+        `;
+      }
+
+      if (tab === "versions") {
+        content.innerHTML = `<div class="grid">` + data.versions_card.map(v => `
+          <div class="card">
+            <h3>${v.mode} — <code>${v.code}</code></h3>
+            <p><strong>HP:</strong> ${v.hp} | <strong>Ritmo:</strong> ${v.pacing}</p>
+            <p>${v.notes}</p>
+          </div>
+        `).join("") + `</div>`;
+      }
+
+      if (tab === "abilities") {
+        content.innerHTML = data.abilities_and_perks.map(a => `
+          <div class="card">
+            <h3>${a.name} <small>(${a.type})</small></h3>
+            <p><strong>Qué hace:</strong> ${a.what_it_does}</p>
+            <p><strong>Por qué:</strong> ${a.why}</p>
+            ${a.discarded_or_risk ? `<p><strong>Riesgo / descartado:</strong> ${a.discarded_or_risk}</p>` : ""}
+          </div>
+        `).join("");
+      }
+    }
+
+    buttons.forEach(b => b.addEventListener("click", () => render(b.dataset.tab)));
+
+    fetch("./data/lucio.json")
+      .then(res => res.json())
+      .then(json => {
+        data = json;
+        document.getElementById("title").textContent = `${json.hero} — ${json.role_target}`;
+        document.getElementById("meta").textContent = `Iteración: ${json.iteration}`;
+        render("role");
+      })
+      .catch(() => {
+        content.innerHTML = `<div class="card">No pude leer <code>data/lucio.json</code>. Súbelo a GitHub/Vercel o ábrelo con un servidor local (no con doble clic en <code>file://</code>).</div>`;
+      });
+  </script>
+</body>
+</html>
