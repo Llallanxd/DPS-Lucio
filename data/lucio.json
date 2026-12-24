@@ -3,7 +3,7 @@
   "role_target": "DPS / Flanker",
   "iteration": "v7",
   "role_shift_card": {
-    "thesis": "Reubicar a Lúcio como DPS/Flanker para premiar ritmo, duelos y movilidad sin depender de curación sostenida.",
+    "thesis": "Reubicar a Lúcio como DPS para premiar ritmo, duelos y movilidad sin depender de curación sostenida o proporcionar utilidad directa a sus compañeros y asi recompensar su alta movilidad sin que su equipo sufra por ello.",
     "problem_solved": "Evitar el punto ciego de un support que compite por slots de utilidad y no tiene identidad ofensiva clara.",
     "packaging_note": "Se priorizó una miniatura tipo patch notes sobre un mockup de menú para evitar expectativas de cambio oficial.",
     "playtest_status": "Validado en iteraciones previas con ACE670 (desde v1.1)."
@@ -39,6 +39,20 @@
       "type": "Ability",
       "what_it_does": "Empuje con auto-knockback durante la ventana activa para encadenar rutas.",
       "why": "Conecta movilidad ofensiva con remate."
+    }
+  ]
+}
+"id": "ampitup",
+      "name": "Amp It Up",
+      "type": "Core",
+      "what_it_does": "Potencia la pista en la que Lúcio se encuentre durante 3 segundos.",
+    },
+    {
+      "id": "ultimate",
+      "name": "Noise Violation",
+      "type": "Ultimate",
+      "what_it_does": "Hace daño segun la distancia y cura a Lúcio despues de aterrizar, tiene crítico.",
+      "why": "En lugar de simplemente ser un boton de daño masivo en area recompensa el posicionamiento y timing."
     }
   ]
 }
