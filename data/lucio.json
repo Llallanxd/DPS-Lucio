@@ -1,0 +1,44 @@
+{
+  "hero": "Lúcio",
+  "role_target": "DPS / Flanker",
+  "iteration": "v7",
+  "role_shift_card": {
+    "thesis": "Reubicar a Lúcio como DPS/Flanker para premiar ritmo, duelos y movilidad sin depender de curación sostenida.",
+    "problem_solved": "Evitar el punto ciego de un support que compite por slots de utilidad y no tiene identidad ofensiva clara.",
+    "packaging_note": "Se priorizó una miniatura tipo patch notes sobre un mockup de menú para evitar expectativas de cambio oficial.",
+    "playtest_status": "Validado en iteraciones previas con ACE670 (desde v1.1)."
+  },
+  "versions_card": [
+    {
+      "mode": "6v6",
+      "code": "R9B2Z",
+      "hp": 175,
+      "pacing": "TTK bajo / alto riesgo",
+      "notes": "Mayor castigo posicional y recompensa por ejecución limpia."
+    },
+    {
+      "mode": "5v5",
+      "code": "RYOK2",
+      "hp": 200,
+      "pacing": "Estándar / mayor margen",
+      "notes": "Más colchón para duelos prolongados y entradas."
+    }
+  ],
+  "abilities_and_perks": [
+    {
+      "id": "crossfade",
+      "name": "Crossfade",
+      "type": "Core",
+      "what_it_does": "Ventana de 3 s de Damage Boost con retorno automático a Speed y bloqueo de 6 s.",
+      "why": "Fuerza compromisos temporales en vez de mantener bonos pasivos infinitos.",
+      "discarded_or_risk": "Evita abusos de uptime; resuelto en HUD sin depender de cooldown nativo."
+    },
+    {
+      "id": "soundwave",
+      "name": "Soundwave",
+      "type": "Ability",
+      "what_it_does": "Empuje con auto-knockback durante la ventana activa para encadenar rutas.",
+      "why": "Conecta movilidad ofensiva con remate."
+    }
+  ]
+}
