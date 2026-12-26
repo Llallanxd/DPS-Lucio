@@ -1,12 +1,12 @@
 {
   "name": "Lúcio",
   "role": "Daño",
-  "difficulty": "Medio",
+  "difficulty": "Difícil",
   "subrole": "Flanker",
-  "iteration": "v7",
+  "iteration": "v1.7",
   "tier": "A",
   "portrait": "./assets/icons/lucio/portrait.png",
-  "summary": "DPS de movilidad y disrupción que conserva el kit reconocible de Lúcio, pasando de apoyo directo a presión indirecta de ritmo y espacio.",
+  "summary": "DJ hípermovil que no para de saltar por las paredes y salir disparado en el aire con su Onda Sonora para acechar a tu backline.",
   "formats": {
     "5v5": { "hp": 200, "segments": 8, "code": "RY0K2" },
     "6v6": { "hp": 175, "segments": 7, "code": "R9B2Z" }
@@ -23,15 +23,15 @@
       "name": "Sonic Amplifier",
       "type": "Arma",
       "icon": "./assets/icons/lucio/sonicamplifier.png",
-      "what": "Ráfagas proyectiles y presión a corta/media distancia.",
-      "why": "Define su ventana de duelo en flanqueo.",
+      "what": "Ráfagas proyectiles y presión a corta/media distancia. En Speed track dispara 3 proyectiles pero cun una mayor cadencia, en Damage Boost dispara 4 proyectiles con una cadencia menor.",
+      "why": "Define un estilo de combate diferente segun la pista en la que Lúcio se encuentre.",
       "risk": "Calibrar TTK para que el combo de entrada no se vuelva trivial."
     },
     {
       "name": "Soundwave",
       "type": "Habilidad",
       "icon": "./assets/icons/lucio/boop.png",
-      "what": "Empuje con auto-knockback mientras la pista de velocidad esta activa, este se desactiva durante Damage Boost para encadenar combos y rutas.",
+      "what": "Empuje con auto-knockback mientras la pista de velocidad esta activa, este se desactiva durante Damage Boost para encadenar combos.",
       "why": "Conecta movilidad ofensiva con remate."
     },
     {
