@@ -31,29 +31,29 @@
       "name": "Soundwave",
       "type": "Habilidad",
       "icon": "./assets/icons/lucio/boop.png",
-      "what": "Empuje con auto-knockback removido durante Damage Boost para encadenar combos y rutas.",
+      "what": "Empuje con auto-knockback mientras la pista de velocidad esta activa, este se desactiva durante Damage Boost para encadenar combos y rutas.",
       "why": "Conecta movilidad ofensiva con remate."
     },
     {
       "name": "Crossfade",
       "type": "Core",
       "icon": "./assets/icons/lucio/crossfade.png",
-      "what": "Ventana de 3 s de Damage Boost con retorno automático a Speed y cooldown de 6 s.",
-      "why": "Fuerza compromisos temporales en vez de mantener bonos pasivos infinitos.",
+      "what": "Alterna entre 2 pistas, Velocidad: Aumenta la velocidad de Lúcio indefinidamente y Damage Boost: Ventana de 3 s de aumento de daño con retorno automático a Speed. Cooldown de 6 s.",
+      "why": "Fuerza compromiso temporal en vez de mantener un bono de daño infinito.",
       "risk": "Evita abusos de uptime; resuelto en HUD sin depender de cooldown nativo."
     },
     {
       "name": "Amp It Up",
       "type": "Habilidad",
       "icon": "./assets/icons/lucio/ampitup.png",
-      "what": "Sobrecarga temporal del estado activo para compromisos de entrada o salida.",
+      "what": "Aumenta la efectividad de la pista en la que se encuentre Lúcio durante 3 segundos.",
       "why": "Aporta un pico de ejecución claro con ventana legible."
     },
     {
       "name": "Noise Violation",
       "type": "Definitiva",
       "icon": "./assets/icons/lucio/noiseviolation.png",
-      "what": "Caída que hace daño segun la distancia con golpe crítico al aterrizar sobre la cabeza rival.",
+      "what": "Caída que ralentiza enemigos durante un corto periodo en un area pequeña y hace daño segun la distancia con golpe crítico al aterrizar sobre la cabeza rival.",
       "why": "Premia precisión espacial y lectura de riesgo en lugar de solo botón defensivo."
     }
   ],
