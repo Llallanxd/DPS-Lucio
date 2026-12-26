@@ -8,8 +8,8 @@
   "portrait": "./assets/icons/lucio/portrait.png",
   "summary": "DPS de movilidad y disrupción que conserva el kit reconocible de Lúcio, pasando de apoyo directo a presión indirecta de ritmo y espacio.",
   "formats": {
-    "5v5": { "hp": 225, "segments": 9, "code": "TU_CODIGO_5V5" },
-    "6v6": { "hp": 200, "segments": 8, "code": "TU_CODIGO_6V6" }
+    "5v5": { "hp": 200, "segments": 9, "code": "RY0K2" },
+    "6v6": { "hp": 175, "segments": 8, "code": "R9B2Z" }
   },
   "abilities": [
     {
