@@ -5,7 +5,7 @@
   "subrole": "Flanker",
   "iteration": "v7",
   "tier": "A",
-  "portrait": "./assets/icons/lucio/image.png",
+  "portrait": "./assets/icons/lucio/portrait.png",
   "summary": "DPS de movilidad y disrupción que conserva el kit reconocible de Lúcio, pasando de apoyo directo a presión indirecta de ritmo y espacio.",
   "formats": {
     "5v5": { "hp": 200, "segments": 9, "code": "RY0K2" },
