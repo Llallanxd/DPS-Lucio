@@ -1,83 +1,540 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Portfolio — Gameplay Design</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lúcio — DPS / Flanker | Portfolio</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0e1117; color: #e6edf3; max-width: 900px; margin: 40px auto; padding: 0 16px; }
-    .tabs { display: flex; gap: 8px; margin: 20px 0; flex-wrap: wrap; }
-    button { background: #161b22; color: #e6edf3; border: 1px solid #30363d; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
-    button.active { background: #00ff87; color: #0e1117; font-weight: 700; border-color: #00ff87; }
-    .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    code { background: #0e1117; padding: 2px 6px; border-radius: 4px; }
+    :root {
+      --bg: #0b0e0d;
+      --card: #121715;
+      --card-2: #181f1c;
+      --border: #242f2a;
+      --text: #eef2f0;
+      --muted: #9aa7a1;
+      --accent: #3be87a;      /* Verde Lúcio */
+      --accent-dim: rgba(59, 232, 122, 0.14);
+      --danger: #e8553b;
+      --gold: #e6b84d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #15241b 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 16px 64px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(24, 31, 28, 0.92), rgba(16, 21, 19, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    /* ===== HERO HEADER ===== */
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .hero-id {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .portrait {
+      width: 76px;
+      height: 76px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .role-tag {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--danger);
+      text-transform: uppercase;
+    }
+
+    .diff-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      border: 1px solid rgba(230, 184, 77, 0.45);
+      padding: 1px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .iter-tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--card-2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .tier-badge {
+      background: #d94c26;
+      color: #fff;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(217, 76, 38, 0.25);
+    }
+
+    .tier-badge span { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.9; }
+    .tier-badge strong { font-size: 24px; line-height: 1; }
+
+    .summary {
+      color: #d6dfdb;
+      font-size: 15px;
+      margin-bottom: 18px;
+      max-width: 68ch;
+    }
+
+    /* ===== FORMAT TOGGLE + HP BAR ===== */
+    .format-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .toggle {
+      display: inline-flex;
+      background: #0c100e;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .toggle button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .toggle button.active {
+      background: var(--accent);
+      color: #07120b;
+    }
+
+    .code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(59, 232, 122, 0.35);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hp-bar {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .hp-seg {
+      height: 11px;
+      flex: 1;
+      max-width: 58px;
+      background: #eef2f0;
+      transform: skewX(-18deg);
+      border-radius: 2px;
+    }
+
+    .hp-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .hp-meta strong { color: var(--text); font-size: 16px; }
+
+    .subrole-pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* ===== ABILITIES STRIP ===== */
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .ability-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .ability-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: #141917;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      transition: 0.15s ease;
+    }
+
+    .ability-btn:hover { border-color: #4f635a; }
+
+    .ability-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      box-shadow: 0 0 0 3px rgba(59, 232, 122, 0.12);
+    }
+
+    .ability-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .fallback-abbr {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* ===== ABILITY DETAIL ===== */
+    .ability-detail {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .detail-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: #0d1210;
+      border: 1px solid var(--border);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .detail-icon img { width: 100%; height: 100%; object-fit: contain; }
+
+    .detail-body h2 { font-size: 20px; margin-bottom: 2px; }
+    .detail-type { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .detail-row { font-size: 14px; color: #d6dfdb; margin-bottom: 6px; }
+    .detail-row strong { color: var(--text); }
+
+    /* ===== TABS ===== */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #07120b;
+      border-color: var(--accent);
+    }
+
+    .tab-panel { display: none; flex-direction: column; gap: 12px; }
+    .tab-panel.active { display: flex; }
+
+    .note-card h3 { font-size: 15px; margin-bottom: 6px; color: var(--text); }
+    .note-card p { font-size: 14px; color: #cfd8d4; }
+
+    @media (max-width: 600px) {
+      .card { padding: 18px; }
+      .hero-top { flex-direction: row; align-items: center; }
+      .portrait { width: 60px; height: 60px; }
+      h1 { font-size: 26px; }
+      .ability-detail { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
-  <h1 id="title">Cargando...</h1>
-  <p id="meta"></p>
-  <div class="tabs">
-    <button class="active" data-tab="role">Cambio de rol</button>
-    <button data-tab="versions">Versiones y códigos</button>
-    <button data-tab="abilities">Habilidades y perks</button>
-  </div>
-  <div id="content"></div>
+  <main class="container">
+    <!-- FICHA PRINCIPAL -->
+    <section class="card" id="hero-card">
+      <div class="hero-top">
+        <div class="hero-id">
+          <img id="hero-portrait" class="portrait" alt="Lúcio" onerror="this.style.visibility='hidden'" />
+          <div>
+            <div class="badges">
+              <span id="hero-role" class="role-tag"></span>
+              <span id="hero-diff" class="diff-tag"></span>
+              <span id="hero-iter" class="iter-tag"></span>
+            </div>
+            <h1 id="hero-name"></h1>
+          </div>
+        </div>
+        <div class="tier-badge" id="tier-wrap" title="Estimación basada en playtesting">
+          <span>TIER</span>
+          <strong id="hero-tier"></strong>
+        </div>
+      </div>
+
+      <p id="hero-summary" class="summary"></p>
+
+      <div class="format-row">
+        <div class="toggle" id="format-toggle"></div>
+        <button id="workshop-code" class="code-pill" title="Clic para copiar"></button>
+      </div>
+
+      <div class="hp-bar" id="hp-bar"></div>
+      <div class="hp-meta">
+        <span><strong id="hp-total"></strong> de vida en total</span>
+        <span id="hp-breakdown"></span>
+        <span id="hero-subrole" class="subrole-pill"></span>
+      </div>
+
+      <div class="section-label">Habilidades y perks</div>
+      <div class="ability-strip" id="ability-strip"></div>
+      <div class="ability-detail" id="ability-detail"></div>
+    </section>
+
+    <!-- PESTAÑAS DE DISEÑO -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="role">Cambio de rol</button>
+      <button class="tab-btn" data-tab="versions">Versiones y códigos</button>
+      <button class="tab-btn" data-tab="archive">Archivo (v1)</button>
+    </nav>
+
+    <section class="tab-panel active" id="tab-role"></section>
+    <section class="tab-panel" id="tab-versions"></section>
+    <section class="tab-panel" id="tab-archive"></section>
+  </main>
 
   <script>
-    let data;
-    const content = document.getElementById("content");
-    const buttons = [...document.querySelectorAll(".tabs button")];
+    let heroData = null;
+    let activeFormat = "5v5";
+    let activeAbilityIndex = 0;
 
-    function render(tab) {
-      buttons.forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      if (!data) return;
-
-      if (tab === "role") {
-        const r = data.role_shift_card;
-        content.innerHTML = `
-          <div class="card"><h3>Tesis</h3><p>${r.thesis}</p></div>
-          <div class="card"><h3>Problema resuelto</h3><p>${r.problem_solved}</p></div>
-          <div class="card"><h3>Packaging</h3><p>${r.packaging_note}</p></div>
-          <div class="card"><h3>Playtesting</h3><p>${r.playtest_status}</p></div>
-        `;
+    function makeIconEl(item, className = "") {
+      if (item.icon) {
+        const img = document.createElement("img");
+        img.src = item.icon;
+        img.alt = item.name;
+        img.loading = "lazy";
+        if (className) img.className = className;
+        img.onerror = () => {
+          const span = document.createElement("span");
+          span.className = "fallback-abbr";
+          span.textContent = item.name.slice(0, 2).toUpperCase();
+          img.replaceWith(span);
+        };
+        return img;
       }
-
-      if (tab === "versions") {
-        content.innerHTML = `<div class="grid">` + data.versions_card.map(v => `
-          <div class="card">
-            <h3>${v.mode} — <code>${v.code}</code></h3>
-            <p><strong>HP:</strong> ${v.hp} | <strong>Ritmo:</strong> ${v.pacing}</p>
-            <p>${v.notes}</p>
-          </div>
-        `).join("") + `</div>`;
-      }
-
-      if (tab === "abilities") {
-        content.innerHTML = data.abilities_and_perks.map(a => `
-          <div class="card">
-            <h3>${a.name} <small>(${a.type})</small></h3>
-            <p><strong>Qué hace:</strong> ${a.what_it_does}</p>
-            <p><strong>Por qué:</strong> ${a.why}</p>
-            ${a.discarded_or_risk ? `<p><strong>Riesgo / descartado:</strong> ${a.discarded_or_risk}</p>` : ""}
-          </div>
-        `).join("");
-      }
+      const span = document.createElement("span");
+      span.className = "fallback-abbr";
+      span.textContent = item.name.slice(0, 2).toUpperCase();
+      return span;
     }
 
-    buttons.forEach(b => b.addEventListener("click", () => render(b.dataset.tab)));
+    function renderFormat() {
+      const f = heroData.formats[activeFormat];
+      const bar = document.getElementById("hp-bar");
+      bar.innerHTML = "";
+      for (let i = 0; i < f.segments; i++) {
+        const seg = document.createElement("div");
+        seg.className = "hp-seg";
+        bar.appendChild(seg);
+      }
+      document.getElementById("hp-total").textContent = f.hp;
+      document.getElementById("hp-breakdown").textContent = `${f.hp} vida`;
+      const codeBtn = document.getElementById("workshop-code");
+      codeBtn.textContent = `Código ${activeFormat}: ${f.code || "Próximamente"}`;
+      codeBtn.onclick = () => {
+        if (!f.code) return;
+        navigator.clipboard?.writeText(f.code);
+        codeBtn.textContent = `¡Copiado! ${f.code}`;
+        setTimeout(() => (codeBtn.textContent = `Código ${activeFormat}: ${f.code}`), 1500);
+      };
+    }
 
-    fetch("./data/lucio.json")
-      .then(res => res.json())
-      .then(json => {
-        data = json;
-        document.getElementById("title").textContent = `${json.hero} — ${json.role_target}`;
-        document.getElementById("meta").textContent = `Iteración: ${json.iteration}`;
-        render("role");
-      })
-      .catch(() => {
-        content.innerHTML = `<div class="card">No pude leer <code>data/lucio.json</code>. Súbelo a GitHub/Vercel o ábrelo con un servidor local (no con doble clic en <code>file://</code>).</div>`;
+    function renderAbilityDetail() {
+      const item = heroData.abilities[activeAbilityIndex];
+      const detail = document.getElementById("ability-detail");
+      detail.innerHTML = `
+        <div class="detail-icon" id="detail-icon-wrap"></div>
+        <div class="detail-body">
+          <h2>${item.name}</h2>
+          <div class="detail-type">${item.type}</div>
+          <p class="detail-row"><strong>Qué hace:</strong> ${item.what}</p>
+          <p class="detail-row"><strong>Por qué:</strong> ${item.why}</p>
+          ${item.risk ? `<p class="detail-row"><strong>Riesgo / descartado:</strong> ${item.risk}</p>` : ""}
+        </div>
+      `;
+      document.getElementById("detail-icon-wrap").appendChild(makeIconEl(item));
+    }
+
+    function renderCards(containerId, items) {
+      const wrap = document.getElementById(containerId);
+      wrap.innerHTML = items
+        .map(
+          (n) => `
+          <article class="card note-card">
+            <h3>${n.title}</h3>
+            <p>${n.text}</p>
+          </article>`
+        )
+        .join("");
+    }
+
+    async function init() {
+      const res = await fetch("./data/lucio.json");
+      heroData = await res.json();
+
+      document.getElementById("hero-portrait").src = heroData.portrait || "";
+      document.getElementById("hero-name").textContent = heroData.name;
+      document.getElementById("hero-role").textContent = heroData.role;
+      document.getElementById("hero-diff").textContent = heroData.difficulty;
+      document.getElementById("hero-iter").textContent = `Iteración: ${heroData.iteration}`;
+      document.getElementById("hero-subrole").textContent = heroData.subrole;
+      document.getElementById("hero-summary").textContent = heroData.summary;
+
+      if (heroData.tier) {
+        document.getElementById("hero-tier").textContent = heroData.tier;
+      } else {
+        document.getElementById("tier-wrap").style.display = "none";
+      }
+
+      // Toggle 5v5 / 6v6
+      const toggle = document.getElementById("format-toggle");
+      Object.keys(heroData.formats).forEach((fmt) => {
+        const btn = document.createElement("button");
+        btn.textContent = fmt;
+        if (fmt === activeFormat) btn.classList.add("active");
+        btn.onclick = () => {
+          activeFormat = fmt;
+          [...toggle.children].forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderFormat();
+        };
+        toggle.appendChild(btn);
       });
+      renderFormat();
+
+      // Iconos de habilidades
+      const strip = document.getElementById("ability-strip");
+      heroData.abilities.forEach((ab, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "ability-btn" + (idx === 0 ? " active" : "");
+        btn.title = ab.name;
+        btn.appendChild(makeIconEl(ab));
+        btn.onclick = () => {
+          activeAbilityIndex = idx;
+          [...strip.children].forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderAbilityDetail();
+        };
+        strip.appendChild(btn);
+      });
+      renderAbilityDetail();
+
+      // Pestañas
+      renderCards("tab-role", heroData.role_notes);
+      renderCards("tab-versions", heroData.versions);
+      renderCards("tab-archive", heroData.archive);
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+        };
+      });
+    }
+
+    init();
   </script>
 </body>
 </html>
