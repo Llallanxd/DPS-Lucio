@@ -15,7 +15,7 @@
     {
       "name": "Wall Ride",
       "type": "Pasiva",
-      "icon": "./assets/icons/lucio/wall-ride.png",
+      "icon": "./assets/icons/lucio/wallride.png",
       "what": "Lectura de superficies para ángulos verticales, velocidad y desenganche rápido.",
       "why": "Mantiene la identidad de flanker de alto techo sin depender de curación sostenida."
     },
@@ -30,7 +30,7 @@
     {
       "name": "Soundwave",
       "type": "Habilidad",
-      "icon": "./assets/icons/lucio/soundwave.png",
+      "icon": "./assets/icons/lucio/boop.png",
       "what": "Empuje con auto-knockback removido durante Damage Boost para encadenar combos y rutas.",
       "why": "Conecta movilidad ofensiva con remate."
     },
@@ -45,14 +45,14 @@
     {
       "name": "Amp It Up",
       "type": "Habilidad",
-      "icon": "./assets/icons/lucio/amp-it-up.png",
+      "icon": "./assets/icons/lucio/ampitup.png",
       "what": "Sobrecarga temporal del estado activo para compromisos de entrada o salida.",
       "why": "Aporta un pico de ejecución claro con ventana legible."
     },
     {
       "name": "Sound Barrier",
       "type": "Definitiva",
-      "icon": "./assets/icons/lucio/sound-barrier.png",
+      "icon": "./assets/icons/lucio/noiseviolation.png",
       "what": "Caída con golpe crítico al aterrizar sobre la cabeza rival.",
       "why": "Premia precisión espacial y lectura de riesgo en lugar de solo botón defensivo."
     }
