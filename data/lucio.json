@@ -22,7 +22,7 @@
     {
       "name": "Sonic Amplifier",
       "type": "Arma",
-      "icon": "./assets/icons/lucio/sonic-amplifier.png",
+      "icon": "./assets/icons/lucio/sonicamplifier.png",
       "what": "Ráfagas proyectiles y presión a corta/media distancia.",
       "why": "Define su ventana de duelo en flanqueo.",
       "risk": "Calibrar TTK para que el combo de entrada no se vuelva trivial."
@@ -50,10 +50,10 @@
       "why": "Aporta un pico de ejecución claro con ventana legible."
     },
     {
-      "name": "Sound Barrier",
+      "name": "Noise Violation",
       "type": "Definitiva",
       "icon": "./assets/icons/lucio/noiseviolation.png",
-      "what": "Caída con golpe crítico al aterrizar sobre la cabeza rival.",
+      "what": "Caída que hace daño segun la distancia con golpe crítico al aterrizar sobre la cabeza rival.",
       "why": "Premia precisión espacial y lectura de riesgo en lugar de solo botón defensivo."
     }
   ],
