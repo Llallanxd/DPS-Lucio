@@ -1,58 +1,90 @@
 {
-  "hero": "Lúcio",
-  "role_target": "DPS / Flanker",
+  "name": "Lúcio",
+  "role": "Daño",
+  "difficulty": "Medio",
+  "subrole": "Flanker / Disruptor",
   "iteration": "v7",
-  "role_shift_card": {
-    "thesis": "Reubicar a Lúcio como DPS para premiar ritmo, duelos y movilidad sin depender de curación sostenida o proporcionar utilidad directa a sus compañeros y asi recompensar su alta movilidad sin que su equipo sufra por ello.",
-    "problem_solved": "Evitar el punto ciego de un support que compite por slots de utilidad y no tiene identidad ofensiva clara.",
-    "packaging_note": "Se priorizó una miniatura tipo patch notes sobre un mockup de menú para evitar expectativas de cambio oficial.",
-    "playtest_status": "Validado en iteraciones previas con ACE670 (desde v1.1)."
+  "tier": "A",
+  "portrait": "./assets/icons/lucio/portrait.png",
+  "summary": "DPS de movilidad y disrupción que conserva el kit reconocible de Lúcio, pasando de apoyo directo a presión indirecta de ritmo y espacio.",
+  "formats": {
+    "5v5": { "hp": 225, "segments": 9, "code": "TU_CODIGO_5V5" },
+    "6v6": { "hp": 200, "segments": 8, "code": "TU_CODIGO_6V6" }
   },
-  "versions_card": [
+  "abilities": [
     {
-      "mode": "6v6",
-      "code": "R9B2Z",
-      "hp": 175,
-      "pacing": "TTK bajo / alto riesgo",
-      "notes": "Mayor castigo posicional y recompensa por ejecución limpia."
+      "name": "Wall Ride",
+      "type": "Pasiva",
+      "icon": "./assets/icons/lucio/wall-ride.png",
+      "what": "Lectura de superficies para ángulos verticales, velocidad y desenganche rápido.",
+      "why": "Mantiene la identidad de flanker de alto techo sin depender de curación sostenida."
     },
     {
-      "mode": "5v5",
-      "code": "RYOK2",
-      "hp": 200,
-      "pacing": "Estándar / mayor margen",
-      "notes": "Más colchón para duelos prolongados y entradas."
-    }
-  ],
-  "abilities_and_perks": [
+      "name": "Sonic Amplifier",
+      "type": "Arma",
+      "icon": "./assets/icons/lucio/sonic-amplifier.png",
+      "what": "Ráfagas proyectiles y presión a corta/media distancia.",
+      "why": "Define su ventana de duelo en flanqueo.",
+      "risk": "Calibrar TTK para que el combo de entrada no se vuelva trivial."
+    },
     {
-      "id": "crossfade",
+      "name": "Soundwave",
+      "type": "Habilidad",
+      "icon": "./assets/icons/lucio/soundwave.png",
+      "what": "Empuje con auto-knockback removido durante Damage Boost para encadenar combos y rutas.",
+      "why": "Conecta movilidad ofensiva con remate."
+    },
+    {
       "name": "Crossfade",
       "type": "Core",
-      "what_it_does": "Ventana de 3 s de Damage Boost con retorno automático a Speed y bloqueo de 6 s.",
+      "icon": "./assets/icons/lucio/crossfade.png",
+      "what": "Ventana de 3 s de Damage Boost con retorno automático a Speed y bloqueo de 6 s.",
       "why": "Fuerza compromisos temporales en vez de mantener bonos pasivos infinitos.",
-      "discarded_or_risk": "Evita abusos de uptime; resuelto en HUD sin depender de cooldown nativo."
+      "risk": "Evita abusos de uptime; resuelto en HUD sin depender de cooldown nativo."
     },
     {
-      "id": "soundwave",
-      "name": "Soundwave",
-      "type": "Ability",
-      "what_it_does": "Empuje con auto-knockback durante la ventana activa para encadenar rutas.",
-      "why": "Conecta movilidad ofensiva con remate."
-    }
-  ]
-}
-"id": "ampitup",
       "name": "Amp It Up",
-      "type": "Core",
-      "what_it_does": "Potencia la pista en la que Lúcio se encuentre durante 3 segundos.",
+      "type": "Habilidad",
+      "icon": "./assets/icons/lucio/amp-it-up.png",
+      "what": "Sobrecarga temporal del estado activo para compromisos de entrada o salida.",
+      "why": "Aporta un pico de ejecución claro con ventana legible."
     },
     {
-      "id": "ultimate",
-      "name": "Noise Violation",
-      "type": "Ultimate",
-      "what_it_does": "Hace daño segun la distancia y cura a Lúcio despues de aterrizar, tiene crítico.",
-      "why": "En lugar de simplemente ser un boton de daño masivo en area recompensa el posicionamiento y timing."
+      "name": "Sound Barrier",
+      "type": "Definitiva",
+      "icon": "./assets/icons/lucio/sound-barrier.png",
+      "what": "Caída con golpe crítico al aterrizar sobre la cabeza rival.",
+      "why": "Premia precisión espacial y lectura de riesgo en lugar de solo botón defensivo."
+    }
+  ],
+  "role_notes": [
+    {
+      "title": "Tesis",
+      "text": "Reubicar a Lúcio como DPS para premiar ritmo, duelos y movilidad sin depender de curación sostenida ni de aportar utilidad directa a sus compañeros, recompensando su movilidad sin que el equipo sufra por ello."
+    },
+    {
+      "title": "Acoplamiento espacial",
+      "text": "A diferencia de soportes móviles con utilidad proyectable a distancia, Lúcio exige proximidad física para aportar valor directo, generando una tensión constante entre su techo de movilidad y las obligaciones del rol."
+    },
+    {
+      "title": "Fricción social y trade-off",
+      "text": "No busca un DPS egoísta, sino un DPS de utilidad/disrupción (similar a la Sombra previa a su cambio de rol): conserva el kit reconocible y evita la discordia que genera el rol Support al jugar por flanco."
+    }
+  ],
+  "versions": [
+    {
+      "title": "v7 (Actual)",
+      "text": "Iteración vigente con separación de balance para 5v5 y 6v6, retorno automático de Crossfade y ajuste de Soundwave en ventana activa."
+    },
+    {
+      "title": "Playtesting",
+      "text": "Validado en iteraciones previas con ACE670 (desde v1.1)."
+    }
+  ],
+  "archive": [
+    {
+      "title": "Lúcio Erectus (v1 — Archivo)",
+      "text": "Primer borrador conceptual que nunca llegó a prototipo jugable. Arrancó excesivamente castigado en números, pero destapó los problemas que moldearon la v7."
     }
   ]
 }
