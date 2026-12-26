@@ -37,7 +37,7 @@
     {
       "name": "Crossfade",
       "type": "Core",
-      "icon": "./assets/icons/lucio/Crossfade.svg",
+      "icon": "./assets/icons/lucio/crossfade.png",
       "what": "Ventana de 3 s de Damage Boost con retorno automático a Speed y cooldown de 6 s.",
       "why": "Fuerza compromisos temporales en vez de mantener bonos pasivos infinitos.",
       "risk": "Evita abusos de uptime; resuelto en HUD sin depender de cooldown nativo."
