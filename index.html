@@ -533,6 +533,80 @@
         };
       });
     }
+renderPerks(heroData);
+let selectedPerkId = null;
+
+function getPerkFormatData(perk, format) {
+  const fmt = perk.formats?.[format] || perk.formats?.["5v5"] || {};
+  return {
+    bonus: fmt.selfKnockbackBonus || perk.bonus || "",
+    what: fmt.what || perk.what || "",
+    why: fmt.why || perk.why || "",
+    risk: fmt.risk || perk.risk || ""
+  };
+}
+
+function renderPerks(data) {
+  const listEl = document.getElementById("perks-list");
+  const detailEl = document.getElementById("perk-detail");
+  const perks = Array.isArray(data?.perks) ? data.perks : [];
+
+  if (!listEl || !detailEl) return;
+
+  if (perks.length === 0) {
+    document.getElementById("perks-section")?.setAttribute("hidden", "");
+    return;
+  }
+
+  document.getElementById("perks-section")?.removeAttribute("hidden");
+  listEl.innerHTML = "";
+
+  perks.forEach((perk) => {
+    const info = getPerkFormatData(perk, currentFormat);
+    const isActive = perk.id === selectedPerkId;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `perk-chip perk-chip--${perk.tier || "minor"}${isActive ? " is-active" : ""}`;
+    btn.setAttribute("aria-pressed", String(isActive));
+
+    btn.innerHTML = `
+      <img src="${perk.icon}" alt="" class="perk-chip__icon" onerror="this.style.display='none'" />
+      <span class="perk-chip__meta">
+        <span class="perk-chip__tier">${(perk.tier || "minor").toUpperCase()}</span>
+        <span class="perk-chip__name">${perk.name}</span>
+      </span>
+      ${info.bonus ? `<span class="perk-chip__badge">${info.bonus}</span>` : ""}
+    `;
+
+    btn.addEventListener("click", () => {
+      selectedPerkId = selectedPerkId === perk.id ? null : perk.id;
+      renderPerks(data);
+    });
+
+    listEl.appendChild(btn);
+  });
+
+  const activePerk = perks.find((p) => p.id === selectedPerkId);
+  if (!activePerk) {
+    detailEl.hidden = true;
+    detailEl.innerHTML = "";
+    return;
+  }
+
+  const activeInfo = getPerkFormatData(activePerk, currentFormat);
+  detailEl.hidden = false;
+  detailEl.innerHTML = `
+    <div class="perk-detail__top">
+      <strong>${activePerk.name}</strong>
+      <span class="perk-chip__tier">${(activePerk.tier || "minor").toUpperCase()} · ${currentFormat}</span>
+      ${activeInfo.bonus ? `<span class="perk-chip__badge">${activeInfo.bonus} self-knockback</span>` : ""}
+    </div>
+    ${activeInfo.what ? `<p><strong>Qué hace:</strong> ${activeInfo.what}</p>` : ""}
+    ${activeInfo.why ? `<p><strong>Por qué:</strong> ${activeInfo.why}</p>` : ""}
+    ${activeInfo.risk ? `<p><strong>Riesgo / descartado:</strong> ${activeInfo.risk}</p>` : ""}
+  `;
+}
 
     init();
   </script>
