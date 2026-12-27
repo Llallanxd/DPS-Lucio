@@ -574,7 +574,7 @@ function renderPerks(data) {
   listEl.innerHTML = "";
 
   perks.forEach((perk) => {
-    const info = getPerkFormatData(perk, currentFormat);
+    const info = getPerkFormatData(perk, activeFormat);
     const isActive = perk.id === selectedPerkId;
 
     const btn = document.createElement("button");
@@ -606,12 +606,12 @@ function renderPerks(data) {
     return;
   }
 
-  const activeInfo = getPerkFormatData(activePerk, currentFormat);
+  const activeInfo = getPerkFormatData(activePerk, activeFormat);
   detailEl.hidden = false;
   detailEl.innerHTML = `
     <div class="perk-detail__top">
       <strong>${activePerk.name}</strong>
-      <span class="perk-chip__tier">${(activePerk.tier || "minor").toUpperCase()} · ${currentFormat}</span>
+      <span class="perk-chip__tier">${(activePerk.tier || "minor").toUpperCase()} · ${activeFormat}</span>
       ${activeInfo.bonus ? `<span class="perk-chip__badge">${activeInfo.bonus} self-knockback</span>` : ""}
     </div>
     ${activeInfo.what ? `<p><strong>Qué hace:</strong> ${activeInfo.what}</p>` : ""}
