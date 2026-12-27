@@ -93,7 +93,7 @@
       "id": "boopin-time",
       "tier": "minor",
       "name": "Boopin Time",
-      "icon": "./assets/icons/boopin-time.svg",
+      "icon": "./assets/icons/boopintime.png",
       "formats": {
         "5v5": {
           "selfKnockbackBonus": "+10%",
