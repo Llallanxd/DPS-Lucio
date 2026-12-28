@@ -329,6 +329,10 @@
       align-items: flex-start;
     }
 
+    .ability-detail[hidden] {
+      display: none;
+    }
+
     .detail-icon {
       width: 58px;
       height: 58px;
@@ -411,15 +415,23 @@
       background: var(--accent-dim);
     }
 
-    .perk-chip__icon {
+    .perk-chip__icon-wrap {
       width: 52px;
       height: 52px;
       border-radius: 10px;
-      object-fit: contain;
       background: var(--card-2);
       border: 1px solid var(--border);
       padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+    }
+
+    .perk-chip__icon {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .perk-chip__meta {
@@ -470,6 +482,10 @@
       flex-direction: column;
       gap: 6px;
       font-size: 14px;
+    }
+
+    .perk-detail[hidden] {
+      display: none;
     }
 
     .perk-detail__top {
@@ -736,15 +752,28 @@
         btn.setAttribute("aria-pressed", String(isActive));
 
         const tierLabel = `PERK ${(perk.tier || "minor").toUpperCase()}`;
-        btn.innerHTML = `
-          <img src="${perk.icon}" alt="" class="perk-chip__icon" onerror="this.style.display='none'" />
-          <span class="perk-chip__meta">
-            <span class="perk-chip__name">${perk.name}</span>
-            <span class="perk-chip__tier">${tierLabel}</span>
-            ${info.what ? `<span class="perk-chip__desc">${info.what}</span>` : ""}
-          </span>
-          ${info.bonus ? `<span class="perk-chip__badge">${info.bonus}</span>` : ""}
+
+        const iconWrap = document.createElement("span");
+        iconWrap.className = "perk-chip__icon-wrap";
+        iconWrap.appendChild(makeIconEl(perk, "perk-chip__icon"));
+
+        const meta = document.createElement("span");
+        meta.className = "perk-chip__meta";
+        meta.innerHTML = `
+          <span class="perk-chip__name">${perk.name}</span>
+          <span class="perk-chip__tier">${tierLabel}</span>
+          ${info.what ? `<span class="perk-chip__desc">${info.what}</span>` : ""}
         `;
+
+        btn.appendChild(iconWrap);
+        btn.appendChild(meta);
+
+        if (info.bonus) {
+          const badge = document.createElement("span");
+          badge.className = "perk-chip__badge";
+          badge.textContent = info.bonus;
+          btn.appendChild(badge);
+        }
 
         btn.addEventListener("click", () => {
           selectedPerkId = selectedPerkId === perk.id ? null : perk.id;
