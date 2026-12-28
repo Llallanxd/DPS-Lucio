@@ -131,12 +131,12 @@
       "icon": "./assets/icons/dacapo.png",
       "formats": {
         "5v5": {
-          "what": "Amp It Up extiende 1 s la ventana de Damage Boost y acelera la recuperación de Crossfade.",
-          "why": "Premia el compromiso ofensivo limpio con una ventana de asesinato más clara."
+          "what": "Por cada tiro acertado durante Damage Boost Soundwave reduce su cooldown restante en 0.25s hasta un máximo de 1.5s.",
+          "why": "Recompenza comprometerte en tu ventana de daño reduciendo el cooldown de su movilidad de burst si lo haces bien."
         },
         "6v6": {
-          "what": "Amp It Up otorga +0.75 s en Damage Boost y reduce ligeramente el castigo de salida.",
-          "why": "Equilibra el pico de daño frente a mayor mitigación de tanques."
+          "what": "Por cada tiro acertado durante Damage Boost Soundwave reduce su cooldown restante en 0.25s hasta un máximo de 1.5s.",
+          "why": "Recompenza comprometerte en tu ventana de daño reduciendo el cooldown de su movilidad de burst si lo haces bien."
         }
       },
       "risk": "Forzar entradas sin cobertura si se quema Amp It Up demasiado pronto."
@@ -148,12 +148,12 @@
       "icon": "./assets/icons/beatit.png",
       "formats": {
         "5v5": {
-          "what": "Noise Violation amplía su radio de ralentización y deja un eco breve en el impacto.",
-          "why": "Refuerza el cierre de jugadas y el control de espacio tras aterrizar."
+          "what": "Al mantener presionado el boton de la Ultimate en el aire Noise Violation saca volando a los enemigos por los aires pero esto reeduce su daño en un 25% y ya no ralentiza.",
+          "why": "Refuerza el juego en equipo mediante utilidad y comunicación."
         },
         "6v6": {
-          "what": "Noise Violation prioriza el golpe crítico central con menor radio residual.",
-          "why": "Mantiene la recompensa mecánica sin saturar áreas con dos frontlines."
+          "what": "Al mantener presionado el boton de la Ultimate en el aire Noise Violation saca volando a los enemigos por los aires pero esto reeduce su daño en un 25% y ya no ralentiza..",
+          "why": "Refuerza el juego en equipo mediante utilidad y comunicación."
         }
       },
       "risk": "Aterrizajes predecibles contra hitscans o CC guardados."
