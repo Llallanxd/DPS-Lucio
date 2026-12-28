@@ -87,8 +87,7 @@
       "text": "Primer borrador conceptual que nunca llegó a prototipo jugable. Arrancó excesivamente castigado en números, pero destapó los problemas que moldearon la v7."
     }
   ],
-
-"perks": [
+  "perks": [
     {
       "id": "boopin-time",
       "tier": "minor",
@@ -107,6 +106,57 @@
         }
       },
       "risk": "Exceso de impulso en pasillos cerrados o pérdida de control si se encadena con Damage Boost."
+    },
+    {
+      "id": "sonic-reload",
+      "tier": "minor",
+      "name": "Sonic Reload",
+      "icon": "./assets/icons/sonicreload.png",
+      "formats": {
+        "5v5": {
+          "what": "Usar Soundwave recarga 8 de munición en Sonic Amplifier.",
+          "why": "Mantiene la presión de duelo sin cortar el ritmo de entrada al backline."
+        },
+        "6v6": {
+          "what": "Usar Soundwave recarga 6 de munición en Sonic Amplifier.",
+          "why": "Evita ciclos infinitos de ráfaga en combates grupales más largos."
+        }
+      },
+      "risk": "Gastar el boop solo por munición y quedarte sin salida de emergencia."
+    },
+    {
+      "id": "da-capo",
+      "tier": "major",
+      "name": "Da Capo",
+      "icon": "./assets/icons/dacapo.png",
+      "formats": {
+        "5v5": {
+          "what": "Amp It Up extiende 1 s la ventana de Damage Boost y acelera la recuperación de Crossfade.",
+          "why": "Premia el compromiso ofensivo limpio con una ventana de asesinato más clara."
+        },
+        "6v6": {
+          "what": "Amp It Up otorga +0.75 s en Damage Boost y reduce ligeramente el castigo de salida.",
+          "why": "Equilibra el pico de daño frente a mayor mitigación de tanques."
+        }
+      },
+      "risk": "Forzar entradas sin cobertura si se quema Amp It Up demasiado pronto."
+    },
+    {
+      "id": "beat-it",
+      "tier": "major",
+      "name": "Beat It",
+      "icon": "./assets/icons/beatit.png",
+      "formats": {
+        "5v5": {
+          "what": "Noise Violation amplía su radio de ralentización y deja un eco breve en el impacto.",
+          "why": "Refuerza el cierre de jugadas y el control de espacio tras aterrizar."
+        },
+        "6v6": {
+          "what": "Noise Violation prioriza el golpe crítico central con menor radio residual.",
+          "why": "Mantiene la recompensa mecánica sin saturar áreas con dos frontlines."
+        }
+      },
+      "risk": "Aterrizajes predecibles contra hitscans o CC guardados."
     }
   ]
 }
