@@ -6,7 +6,7 @@
   "iteration": "v1.7",
   "tier": "A",
   "portrait": "./assets/icons/lucio/portrait.png",
-  "summary": "DJ hípermovil que no para de saltar por las paredes y salir disparado en el aire con su Onda Sonora para acechar a tu backline.",
+  "summary": "DJ hipermóvil que no para de saltar por las paredes y salir disparado en el aire con su Onda Sonora para acechar a tu backline.",
   "formats": {
     "5v5": { "hp": 200, "segments": 8, "code": "RY0K2" },
     "6v6": { "hp": 175, "segments": 7, "code": "R9B2Z" }
@@ -23,22 +23,22 @@
       "name": "Sonic Amplifier",
       "type": "Arma",
       "icon": "./assets/icons/lucio/sonicamplifier.png",
-      "what": "Ráfagas proyectiles y presión a corta/media distancia. En Speed track dispara 3 proyectiles pero cun una mayor cadencia, en Damage Boost dispara 4 proyectiles con una cadencia menor.",
-      "why": "Define un estilo de combate diferente segun la pista en la que Lúcio se encuentre.",
+      "what": "Ráfagas proyectiles y presión a corta/media distancia. En Speed track dispara 3 proyectiles con una mayor cadencia; en Damage Boost dispara 4 proyectiles con una cadencia menor.",
+      "why": "Define un estilo de combate diferente según la pista en la que Lúcio se encuentre.",
       "risk": "Calibrar TTK para que el combo de entrada no se vuelva trivial."
     },
     {
       "name": "Soundwave",
       "type": "Habilidad",
       "icon": "./assets/icons/lucio/boop.png",
-      "what": "Empuje con auto-knockback mientras la pista de velocidad esta activa, este se desactiva durante Damage Boost para encadenar combos.",
+      "what": "Empuje con auto-knockback mientras la pista de velocidad está activa; este se desactiva durante Damage Boost para encadenar combos.",
       "why": "Conecta movilidad ofensiva con remate."
     },
     {
       "name": "Crossfade",
       "type": "Core",
       "icon": "./assets/icons/lucio/crossfade.png",
-      "what": "Alterna entre 2 pistas, Velocidad: Aumenta la velocidad de Lúcio indefinidamente y Damage Boost: Ventana de 3 s de aumento de daño con retorno automático a Speed. Cooldown de 6 s.",
+      "what": "Alterna entre 2 pistas: Velocidad (aumenta la velocidad de Lúcio indefinidamente) y Damage Boost (ventana de 3 s de aumento de daño con retorno automático a Speed). Cooldown de 6 s.",
       "why": "Fuerza compromiso temporal en vez de mantener un bono de daño infinito.",
       "risk": "Evita abusos de uptime; resuelto en HUD sin depender de cooldown nativo."
     },
@@ -53,7 +53,7 @@
       "name": "Noise Violation",
       "type": "Definitiva",
       "icon": "./assets/icons/lucio/noiseviolation.png",
-      "what": "Caída que ralentiza enemigos durante un corto periodo en un area pequeña y hace daño segun la distancia con golpe crítico al aterrizar sobre la cabeza rival.",
+      "what": "Caída que ralentiza enemigos durante un corto periodo en un área pequeña y hace daño según la distancia, con golpe crítico al aterrizar sobre la cabeza rival.",
       "why": "Premia precisión espacial y lectura de riesgo en lugar de solo botón defensivo."
     }
   ],
