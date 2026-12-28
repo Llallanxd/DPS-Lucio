@@ -118,7 +118,7 @@
           "why": "Mantiene la presión de duelo sin cortar el ritmo de entrada al backline."
         },
         "6v6": {
-          "what": "Usar Soundwave recarga 6 de munición en Sonic Amplifier.",
+          "what": "Usar Soundwave recarga 8 de munición en Sonic Amplifier.",
           "why": "Evita ciclos infinitos de ráfaga en combates grupales más largos."
         }
       },
@@ -148,11 +148,11 @@
       "icon": "./assets/icons/lucio/beatit.png",
       "formats": {
         "5v5": {
-          "what": "Al mantener presionado el boton de la Ultimate en el aire Noise Violation saca volando a los enemigos por los aires pero esto reeduce su daño en un 25% y ya no ralentiza.",
+          "what": "Al mantener presionado el boton de la Ultimate en el aire Noise Violation saca volando a los enemigos por los aires pero esto reduce su daño en un 25% y ya no ralentiza.",
           "why": "Refuerza el juego en equipo mediante utilidad y comunicación."
         },
         "6v6": {
-          "what": "Al mantener presionado el boton de la Ultimate en el aire Noise Violation saca volando a los enemigos por los aires pero esto reeduce su daño en un 25% y ya no ralentiza..",
+          "what": "Al mantener presionado el boton de la Ultimate en el aire Noise Violation saca volando a los enemigos por los aires pero esto reduce su daño en un 25% y ya no ralentiza..",
           "why": "Refuerza el juego en equipo mediante utilidad y comunicación."
         }
       },
