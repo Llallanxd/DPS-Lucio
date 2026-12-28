@@ -267,6 +267,55 @@
       object-fit: contain;
     }
 
+    .perk-toggle-btn {
+      position: relative;
+      font-size: 22px;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--accent);
+      border-color: rgba(59, 232, 122, 0.55);
+      padding: 10px;
+    }
+
+    .perk-toggle-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: invert(1) brightness(1.05);
+    }
+
+    .perk-toggle-btn.is-active {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      box-shadow: 0 0 0 3px rgba(59, 232, 122, 0.18);
+    }
+
+    .perk-toggle-btn::after {
+      content: "PERKS";
+      position: absolute;
+      top: calc(100% + 8px);
+      right: -12px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      background: #181f1c;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+      z-index: 10;
+    }
+
+    .perk-toggle-btn:hover::after,
+    .perk-toggle-btn:focus-visible::after {
+      opacity: 1;
+    }
+
     .fallback-abbr {
       font-size: 12px;
       font-weight: 800;
@@ -299,6 +348,137 @@
     .detail-type { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
     .detail-row { font-size: 14px; color: #d6dfdb; margin-bottom: 6px; }
     .detail-row strong { color: var(--text); }
+
+    /* ===== PERKS PANEL ===== */
+    .perks-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .perks-panel[hidden] {
+      display: none;
+    }
+
+    .perks-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .perks-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .perks-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .perks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .perk-chip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0f1412;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.15s ease;
+    }
+
+    .perk-chip:hover {
+      border-color: #4f635a;
+      background: #141b18;
+    }
+
+    .perk-chip.is-active {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .perk-chip__icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .perk-chip__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .perk-chip__tier {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .perk-chip__name {
+      font-size: 16px;
+      font-weight: 800;
+      font-style: italic;
+    }
+
+    .perk-chip__desc {
+      font-size: 13px;
+      color: #d6dfdb;
+    }
+
+    .perk-chip__badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(59, 232, 122, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .perk-detail {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #0d1210;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .perk-detail__top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
 
     /* ===== TABS ===== */
     .tabs {
@@ -336,6 +516,7 @@
       .portrait { width: 60px; height: 60px; }
       h1 { font-size: 26px; }
       .ability-detail { flex-direction: column; }
+      .perk-chip { align-items: flex-start; flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -378,21 +559,19 @@
       <div class="section-label">Habilidades y perks</div>
       <div class="ability-strip" id="ability-strip"></div>
       <div class="ability-detail" id="ability-detail"></div>
+
+      <section id="perks-section" class="perks-panel" aria-label="Perks" hidden>
+        <div class="perks-header">
+          <span class="perks-title">PERKS</span>
+          <span class="perks-subtitle">Modificadores por formato</span>
+        </div>
+
+        <div id="perks-list" class="perks-list"></div>
+        <div id="perk-detail" class="perk-detail" hidden></div>
+      </section>
     </section>
-</section>
 
-  <section id="perks-section" class="perks-panel" aria-label="Perks">
-    <div class="perks-header">
-      <span class="perks-title">PERKS</span>
-      <span class="perks-subtitle">Modificadores por formato</span>
-    </div>
-
-    <div id="perks-list" class="perks-list"></div>
-
-    <div id="perk-detail" class="perk-detail" hidden></div>
-  </section>
-
-  <!-- PESTAÑAS DE DISEÑO -->
+    <!-- PESTAÑAS DE DISEÑO -->
     <nav class="tabs">
       <button class="tab-btn active" data-tab="role">Cambio de rol</button>
       <button class="tab-btn" data-tab="versions">Versiones y códigos</button>
@@ -408,6 +587,8 @@
     let heroData = null;
     let activeFormat = "5v5";
     let activeAbilityIndex = 0;
+    let activeSection = "abilities"; // "abilities" | "perks"
+    let selectedPerkId = null;
 
     function makeIconEl(item, className = "") {
       if (item.icon) {
@@ -428,6 +609,58 @@
       span.className = "fallback-abbr";
       span.textContent = item.name.slice(0, 2).toUpperCase();
       return span;
+    }
+
+    function setActiveSection(section, data = heroData) {
+      activeSection = section;
+      const showPerks = section === "perks";
+      const perksSection = document.getElementById("perks-section");
+      const abilityDetail = document.getElementById("ability-detail");
+      const perkBtn = document.getElementById("perks-toggle-btn");
+      const strip = document.getElementById("ability-strip");
+
+      if (perksSection) perksSection.hidden = !showPerks;
+      if (abilityDetail) abilityDetail.hidden = showPerks;
+      if (perkBtn) {
+        perkBtn.classList.toggle("is-active", showPerks);
+        perkBtn.setAttribute("aria-pressed", String(showPerks));
+      }
+
+      if (strip) {
+        [...strip.querySelectorAll(".ability-btn:not(.perk-toggle-btn)")].forEach((btn, idx) => {
+          btn.classList.toggle("active", !showPerks && idx === activeAbilityIndex);
+        });
+      }
+
+      if (showPerks && data) renderPerks(data);
+    }
+
+    function appendPerksToggleButton(data = heroData) {
+      const strip = document.getElementById("ability-strip");
+      if (!strip || document.getElementById("perks-toggle-btn")) return;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "perks-toggle-btn";
+      btn.className = "ability-btn perk-toggle-btn";
+      btn.title = "PERKS";
+      btn.setAttribute("aria-label", "Perks");
+      btn.setAttribute("aria-pressed", String(activeSection === "perks"));
+
+      const img = document.createElement("img");
+      img.src = "./assets/icons/perks.png";
+      img.alt = "Perks";
+      img.onerror = () => {
+        img.remove();
+        btn.textContent = "P";
+      };
+      btn.appendChild(img);
+
+      btn.addEventListener("click", () => {
+        setActiveSection(activeSection === "perks" ? "abilities" : "perks", data);
+      });
+
+      strip.appendChild(btn);
     }
 
     function renderFormat() {
@@ -465,6 +698,81 @@
         </div>
       `;
       document.getElementById("detail-icon-wrap").appendChild(makeIconEl(item));
+    }
+
+    function getPerkFormatData(perk, format) {
+      const fmt = perk.formats?.[format] || perk.formats?.["5v5"] || {};
+      return {
+        bonus: fmt.selfKnockbackBonus || perk.bonus || "",
+        what: fmt.what || perk.what || "",
+        why: fmt.why || perk.why || "",
+        risk: fmt.risk || perk.risk || ""
+      };
+    }
+
+    function renderPerks(data) {
+      const perksSection = document.getElementById("perks-section");
+      const listEl = document.getElementById("perks-list");
+      const detailEl = document.getElementById("perk-detail");
+      const perks = Array.isArray(data?.perks) ? data.perks : [];
+
+      if (!perksSection || !listEl || !detailEl) return;
+
+      if (perks.length === 0) {
+        perksSection.hidden = true;
+        return;
+      }
+
+      perksSection.hidden = activeSection !== "perks";
+      listEl.innerHTML = "";
+
+      perks.forEach((perk) => {
+        const info = getPerkFormatData(perk, activeFormat);
+        const isActive = perk.id === selectedPerkId;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `perk-chip perk-chip--${perk.tier || "minor"}${isActive ? " is-active" : ""}`;
+        btn.setAttribute("aria-pressed", String(isActive));
+
+        const tierLabel = `PERK ${(perk.tier || "minor").toUpperCase()}`;
+        btn.innerHTML = `
+          <img src="${perk.icon}" alt="" class="perk-chip__icon" onerror="this.style.display='none'" />
+          <span class="perk-chip__meta">
+            <span class="perk-chip__name">${perk.name}</span>
+            <span class="perk-chip__tier">${tierLabel}</span>
+            ${info.what ? `<span class="perk-chip__desc">${info.what}</span>` : ""}
+          </span>
+          ${info.bonus ? `<span class="perk-chip__badge">${info.bonus}</span>` : ""}
+        `;
+
+        btn.addEventListener("click", () => {
+          selectedPerkId = selectedPerkId === perk.id ? null : perk.id;
+          renderPerks(data);
+        });
+
+        listEl.appendChild(btn);
+      });
+
+      const activePerk = perks.find((p) => p.id === selectedPerkId);
+      if (!activePerk) {
+        detailEl.hidden = true;
+        detailEl.innerHTML = "";
+        return;
+      }
+
+      const activeInfo = getPerkFormatData(activePerk, activeFormat);
+      detailEl.hidden = false;
+      detailEl.innerHTML = `
+        <div class="perk-detail__top">
+          <strong>${activePerk.name}</strong>
+          <span class="perk-chip__tier">PERK ${(activePerk.tier || "minor").toUpperCase()} · ${activeFormat}</span>
+          ${activeInfo.bonus ? `<span class="perk-chip__badge">${activeInfo.bonus} self-knockback</span>` : ""}
+        </div>
+        ${activeInfo.what ? `<p><strong>Qué hace:</strong> ${activeInfo.what}</p>` : ""}
+        ${activeInfo.why ? `<p><strong>Por qué:</strong> ${activeInfo.why}</p>` : ""}
+        ${activeInfo.risk ? `<p><strong>Riesgo / descartado:</strong> ${activeInfo.risk}</p>` : ""}
+      `;
     }
 
     function renderCards(containerId, items) {
@@ -509,12 +817,13 @@
           [...toggle.children].forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           renderFormat();
+          if (activeSection === "perks") renderPerks(heroData);
         };
         toggle.appendChild(btn);
       });
       renderFormat();
 
-      // Iconos de habilidades
+      // Iconos de habilidades + botón P de Perks
       const strip = document.getElementById("ability-strip");
       heroData.abilities.forEach((ab, idx) => {
         const btn = document.createElement("button");
@@ -523,13 +832,14 @@
         btn.appendChild(makeIconEl(ab));
         btn.onclick = () => {
           activeAbilityIndex = idx;
-          [...strip.children].forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
           renderAbilityDetail();
+          setActiveSection("abilities", heroData);
         };
         strip.appendChild(btn);
       });
+      appendPerksToggleButton(heroData);
       renderAbilityDetail();
+      setActiveSection("abilities", heroData);
 
       // Pestañas
       renderCards("tab-role", heroData.role_notes);
@@ -545,80 +855,6 @@
         };
       });
     }
-renderPerks(heroData);
-let selectedPerkId = null;
-
-function getPerkFormatData(perk, format) {
-  const fmt = perk.formats?.[format] || perk.formats?.["5v5"] || {};
-  return {
-    bonus: fmt.selfKnockbackBonus || perk.bonus || "",
-    what: fmt.what || perk.what || "",
-    why: fmt.why || perk.why || "",
-    risk: fmt.risk || perk.risk || ""
-  };
-}
-
-function renderPerks(data) {
-  const listEl = document.getElementById("perks-list");
-  const detailEl = document.getElementById("perk-detail");
-  const perks = Array.isArray(data?.perks) ? data.perks : [];
-
-  if (!listEl || !detailEl) return;
-
-  if (perks.length === 0) {
-    document.getElementById("perks-section")?.setAttribute("hidden", "");
-    return;
-  }
-
-  document.getElementById("perks-section")?.removeAttribute("hidden");
-  listEl.innerHTML = "";
-
-  perks.forEach((perk) => {
-    const info = getPerkFormatData(perk, activeFormat);
-    const isActive = perk.id === selectedPerkId;
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `perk-chip perk-chip--${perk.tier || "minor"}${isActive ? " is-active" : ""}`;
-    btn.setAttribute("aria-pressed", String(isActive));
-
-    btn.innerHTML = `
-      <img src="${perk.icon}" alt="" class="perk-chip__icon" onerror="this.style.display='none'" />
-      <span class="perk-chip__meta">
-        <span class="perk-chip__tier">${(perk.tier || "minor").toUpperCase()}</span>
-        <span class="perk-chip__name">${perk.name}</span>
-      </span>
-      ${info.bonus ? `<span class="perk-chip__badge">${info.bonus}</span>` : ""}
-    `;
-
-    btn.addEventListener("click", () => {
-      selectedPerkId = selectedPerkId === perk.id ? null : perk.id;
-      renderPerks(data);
-    });
-
-    listEl.appendChild(btn);
-  });
-
-  const activePerk = perks.find((p) => p.id === selectedPerkId);
-  if (!activePerk) {
-    detailEl.hidden = true;
-    detailEl.innerHTML = "";
-    return;
-  }
-
-  const activeInfo = getPerkFormatData(activePerk, activeFormat);
-  detailEl.hidden = false;
-  detailEl.innerHTML = `
-    <div class="perk-detail__top">
-      <strong>${activePerk.name}</strong>
-      <span class="perk-chip__tier">${(activePerk.tier || "minor").toUpperCase()} · ${activeFormat}</span>
-      ${activeInfo.bonus ? `<span class="perk-chip__badge">${activeInfo.bonus} self-knockback</span>` : ""}
-    </div>
-    ${activeInfo.what ? `<p><strong>Qué hace:</strong> ${activeInfo.what}</p>` : ""}
-    ${activeInfo.why ? `<p><strong>Por qué:</strong> ${activeInfo.why}</p>` : ""}
-    ${activeInfo.risk ? `<p><strong>Riesgo / descartado:</strong> ${activeInfo.risk}</p>` : ""}
-  `;
-}
 
     init();
   </script>
