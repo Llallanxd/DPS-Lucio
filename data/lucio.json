@@ -96,12 +96,12 @@
       "formats": {
         "5v5": {
           "selfKnockbackBonus": "+10%",
-          "what": "Aumenta el self-knockback de Onda Sonora en un +10% para reposicionamientos más largos.",
+          "what": "Aumenta el self-knockback de Onda Sonora en un 10%.",
           "why": "Compensa los espacios y ángulos de 5v5 sin romper la ventana de duelo."
         },
         "6v6": {
           "selfKnockbackBonus": "+15%",
-          "what": "Aumenta el self-knockback de Onda Sonora en un +15% para lanzamientos y salidas más agresivas.",
+          "what": "Aumenta el self-knockback de Onda Sonora en un 15%.",
           "why": "Aprovecha el ritmo de 6v6 y el margen extra frente a líneas frontales más densas."
         }
       },
