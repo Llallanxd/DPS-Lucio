@@ -92,7 +92,7 @@
       "id": "boopin-time",
       "tier": "minor",
       "name": "Boopin Time",
-      "icon": "./assets/icons/boopintime.png",
+      "icon": "./assets/icons/lucio/boopintime.png",
       "formats": {
         "5v5": {
           "selfKnockbackBonus": "+10%",
@@ -111,7 +111,7 @@
       "id": "sonic-reload",
       "tier": "minor",
       "name": "Sonic Reload",
-      "icon": "./assets/icons/sonicreload.png",
+      "icon": "./assets/icons/lucio/sonicreload.png",
       "formats": {
         "5v5": {
           "what": "Usar Soundwave recarga 8 de munición en Sonic Amplifier.",
@@ -128,7 +128,7 @@
       "id": "da-capo",
       "tier": "major",
       "name": "Da Capo",
-      "icon": "./assets/icons/dacapo.png",
+      "icon": "./assets/icons/lucio/dacapo.png",
       "formats": {
         "5v5": {
           "what": "Por cada tiro acertado durante Damage Boost Soundwave reduce su cooldown restante en 0.25s hasta un máximo de 1.5s.",
@@ -145,7 +145,7 @@
       "id": "beat-it",
       "tier": "major",
       "name": "Beat It",
-      "icon": "./assets/icons/beatit.png",
+      "icon": "./assets/icons/lucio/beatit.png",
       "formats": {
         "5v5": {
           "what": "Al mantener presionado el boton de la Ultimate en el aire Noise Violation saca volando a los enemigos por los aires pero esto reeduce su daño en un 25% y ya no ralentiza.",
