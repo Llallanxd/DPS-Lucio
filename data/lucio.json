@@ -185,7 +185,7 @@
         },
         {
           "name": "Crossfade (Speed track)",
-          "icon": "./assets/icons/lucio/crossfade.png",
+          "icon": "./assets/icons/lucio/crossfadespeed.png",
           "lines": [
             "Aumento de velocidad: 25%.",
             "Sonic Amplifier dispara 3 proyectiles por ráfaga.",
@@ -195,7 +195,7 @@
         },
         {
           "name": "Crossfade (Damage track)",
-          "icon": "./assets/icons/lucio/crossfade.png",
+          "icon": "./assets/icons/lucio/crossfadedamage.png",
           "lines": [
             "Aumento de daño: 25%.",
             "Duración del aumento de daño: 3 segundos.",
@@ -291,7 +291,7 @@
         },
         {
           "name": "Crossfade (Speed track)",
-          "icon": "./assets/icons/lucio/crossfade.png",
+          "icon": "./assets/icons/lucio/crossfadespeed.png",
           "lines": [
             "Aumento de velocidad: 25%.",
             "Sonic Amplifier dispara 3 proyectiles por ráfaga.",
@@ -301,7 +301,7 @@
         },
         {
           "name": "Crossfade (Damage track)",
-          "icon": "./assets/icons/lucio/crossfade.png",
+          "icon": "./assets/icons/lucio/crossfadedamage.png",
           "lines": [
             "Aumento de daño: 20%.",
             "Duración del aumento de daño: 3 segundos.",
