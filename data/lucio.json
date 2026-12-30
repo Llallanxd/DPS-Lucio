@@ -17,6 +17,7 @@
       "type": "Pasiva",
       "icon": "./assets/icons/lucio/wallride.png",
       "what": "Patina por las paredes y aumenta tu velocidad al saltar entre ellas.",
+      "why": "Mantiene la identidad de flanker de alto techo sin depender de curación sostenida."
     },
     {
       "name": "Sonic Amplifier",
@@ -161,7 +162,7 @@
   "stats": {
     "5v5": {
       "title": "200 HP",
-      "comment": "Distribucion de poder adaptada a los pools de vida del 5v5.",
+      "comment": "Distribución de poder adaptada a los pools de vida del 5v5.",
       "general": [
         "Velocidad de movimiento: 6 m/s."
       ],
