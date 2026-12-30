@@ -274,14 +274,16 @@
       font-style: italic;
       color: var(--accent);
       border-color: rgba(59, 232, 122, 0.55);
-      padding: 10px;
+      padding: 11px;
+      overflow: hidden;
     }
 
     .perk-toggle-btn img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: invert(1) brightness(1.05);
+      transform: scale(1.18);
+      filter: brightness(0) saturate(100%) invert(76%) sepia(44%) saturate(1335%) hue-rotate(84deg) brightness(98%) contrast(94%);
     }
 
     .perk-toggle-btn.is-active {
@@ -422,6 +424,7 @@
       background: var(--card-2);
       border: 1px solid var(--border);
       padding: 3px;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -429,9 +432,10 @@
     }
 
     .perk-chip__icon {
-      width: 120%;
-      height: 120%;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
+      transform: scale(1.12);
     }
 
     .perk-chip__meta {
@@ -496,6 +500,108 @@
       margin-bottom: 2px;
     }
 
+    /* ===== STATS PATCHNOTE CARD ===== */
+    .stats-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .stats-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .stats-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(59, 232, 122, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .stats-comment {
+      font-size: 14px;
+      color: #d6dfdb;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      background: #0d1210;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 14px;
+    }
+
+    .stats-general {
+      list-style: disc;
+      padding-left: 20px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .stats-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 16px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stats-item {
+      background: #0e1311;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .stats-item__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .stats-item__icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 4px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .stats-item__name {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .stats-item__list {
+      list-style: disc;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #cfd8d4;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
     /* ===== TABS ===== */
     .tabs {
       display: flex;
@@ -526,6 +632,10 @@
     .note-card h3 { font-size: 15px; margin-bottom: 6px; color: var(--text); }
     .note-card p { font-size: 14px; color: #cfd8d4; }
 
+    @media (max-width: 700px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 600px) {
       .card { padding: 18px; }
       .hero-top { flex-direction: row; align-items: center; }
@@ -533,6 +643,7 @@
       h1 { font-size: 26px; }
       .ability-detail { flex-direction: column; }
       .perk-chip { align-items: flex-start; flex-wrap: wrap; }
+      .perk-chip__icon-wrap { width: 72px; height: 72px; }
     }
   </style>
 </head>
@@ -585,6 +696,22 @@
         <div id="perks-list" class="perks-list"></div>
         <div id="perk-detail" class="perk-detail" hidden></div>
       </section>
+    </section>
+
+    <!-- CUADRO DE ESTADÍSTICAS -->
+    <section class="card" id="stats-card" aria-label="Estadísticas">
+      <div class="stats-header">
+        <h2 class="stats-title" id="stats-title">Estadísticas</h2>
+        <span class="stats-code" id="stats-code"></span>
+      </div>
+      <p class="stats-comment" id="stats-comment"></p>
+      <ul class="stats-general" id="stats-general"></ul>
+
+      <div class="stats-group-title">Base Kit</div>
+      <div class="stats-grid" id="stats-kit"></div>
+
+      <div class="stats-group-title">Perks</div>
+      <div class="stats-grid" id="stats-perks"></div>
     </section>
 
     <!-- PESTAÑAS DE DISEÑO -->
@@ -664,11 +791,16 @@
       btn.setAttribute("aria-pressed", String(activeSection === "perks"));
 
       const img = document.createElement("img");
-      img.src = "./assets/icons/perks.png";
+      img.src = "./assets/icons/lucio/perks.png";
       img.alt = "Perks";
       img.onerror = () => {
-        img.remove();
-        btn.textContent = "P";
+        if (img.dataset.fallbackTried) {
+          img.remove();
+          btn.textContent = "P";
+          return;
+        }
+        img.dataset.fallbackTried = "1";
+        img.src = "./assets/icons/perks.png";
       };
       btn.appendChild(img);
 
@@ -677,6 +809,46 @@
       });
 
       strip.appendChild(btn);
+    }
+
+    function renderStatsGroup(containerId, items = []) {
+      const wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      wrap.innerHTML = items
+        .map(
+          (item) => `
+          <article class="stats-item">
+            <div class="stats-item__head">
+              <img class="stats-item__icon" src="${item.icon || ""}" alt="${item.name}" onerror="this.style.display='none'" />
+              <h3 class="stats-item__name">${item.name}</h3>
+            </div>
+            <ul class="stats-item__list">
+              ${(item.lines || []).map((line) => `<li>${line}</li>`).join("")}
+            </ul>
+          </article>`
+        )
+        .join("");
+    }
+
+    function renderStats() {
+      const statsCard = document.getElementById("stats-card");
+      const statsByFormat = heroData?.stats?.[activeFormat];
+      if (!statsCard || !statsByFormat) {
+        if (statsCard) statsCard.hidden = true;
+        return;
+      }
+
+      statsCard.hidden = false;
+      const code = heroData.formats?.[activeFormat]?.code || "";
+      document.getElementById("stats-title").textContent = statsByFormat.title || `Estadísticas (${activeFormat})`;
+      document.getElementById("stats-code").textContent = code ? `Código: ${code}` : activeFormat;
+      document.getElementById("stats-comment").textContent = statsByFormat.comment || "";
+
+      const generalEl = document.getElementById("stats-general");
+      generalEl.innerHTML = (statsByFormat.general || []).map((g) => `<li>${g}</li>`).join("");
+
+      renderStatsGroup("stats-kit", statsByFormat.base_kit || []);
+      renderStatsGroup("stats-perks", statsByFormat.perks || []);
     }
 
     function renderFormat() {
@@ -698,6 +870,7 @@
         codeBtn.textContent = `¡Copiado! ${f.code}`;
         setTimeout(() => (codeBtn.textContent = `Código ${activeFormat}: ${f.code}`), 1500);
       };
+      renderStats();
     }
 
     function renderAbilityDetail() {
