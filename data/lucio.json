@@ -16,8 +16,7 @@
       "name": "Wall Ride",
       "type": "Pasiva",
       "icon": "./assets/icons/lucio/wallride.png",
-      "what": "Lectura de superficies para ángulos verticales, velocidad y desenganche rápido.",
-      "why": "Mantiene la identidad de flanker de alto techo sin depender de curación sostenida."
+      "what": "Patina por las paredes y aumenta tu velocidad al saltar entre ellas.",
     },
     {
       "name": "Sonic Amplifier",
@@ -131,12 +130,12 @@
       "icon": "./assets/icons/lucio/dacapo.png",
       "formats": {
         "5v5": {
-          "what": "Por cada tiro acertado durante Damage Boost Soundwave reduce su cooldown restante en 0.25s hasta un máximo de 1.5s.",
-          "why": "Recompenza comprometerte en tu ventana de daño reduciendo el cooldown de su movilidad de burst si lo haces bien."
+          "what": "Por cada tiro acertado durante Damage Boost, Soundwave reduce su cooldown restante en 0.25 s hasta un máximo de 1.5 s.",
+          "why": "Recompensa comprometerte en tu ventana de daño reduciendo el cooldown de su movilidad de burst si lo haces bien."
         },
         "6v6": {
-          "what": "Por cada tiro acertado durante Damage Boost Soundwave reduce su cooldown restante en 0.25s hasta un máximo de 1.5s.",
-          "why": "Recompenza comprometerte en tu ventana de daño reduciendo el cooldown de su movilidad de burst si lo haces bien."
+          "what": "Por cada tiro acertado durante Damage Boost, Soundwave reduce su cooldown restante en 0.25 s hasta un máximo de 1.5 s.",
+          "why": "Recompensa comprometerte en tu ventana de daño reduciendo el cooldown de su movilidad de burst si lo haces bien."
         }
       },
       "risk": "Forzar entradas sin cobertura si se quema Amp It Up demasiado pronto."
@@ -148,15 +147,228 @@
       "icon": "./assets/icons/lucio/beatit.png",
       "formats": {
         "5v5": {
-          "what": "Al mantener presionado el boton de la Ultimate en el aire Noise Violation saca volando a los enemigos por los aires pero esto reduce su daño en un 25% y ya no ralentiza.",
+          "what": "Al mantener presionado el botón de la Ultimate en el aire, Noise Violation saca volando a los enemigos por los aires, pero reduce su daño en un 25% y ya no ralentiza.",
           "why": "Refuerza el juego en equipo mediante utilidad y comunicación."
         },
         "6v6": {
-          "what": "Al mantener presionado el boton de la Ultimate en el aire Noise Violation saca volando a los enemigos por los aires pero esto reduce su daño en un 25% y ya no ralentiza..",
+          "what": "Al mantener presionado el botón de la Ultimate en el aire, Noise Violation saca volando a los enemigos por los aires, pero reduce su daño en un 25% y ya no ralentiza.",
           "why": "Refuerza el juego en equipo mediante utilidad y comunicación."
         }
       },
       "risk": "Aterrizajes predecibles contra hitscans o CC guardados."
     }
-  ]
+  ],
+  "stats": {
+    "5v5": {
+      "title": "200 HP",
+      "comment": "Distribucion de poder adaptada a los pools de vida del 5v5.",
+      "general": [
+        "Velocidad de movimiento: 6 m/s."
+      ],
+      "base_kit": [
+        {
+          "name": "Sonic Amplifier",
+          "icon": "./assets/icons/lucio/sonicamplifier.png",
+          "lines": [
+            "Daño por proyectil: 22.",
+            "Velocidad de proyectil: 60 m/s.",
+            "Multiplicador crítico: x1.5.",
+            "Munición total: 24."
+          ]
+        },
+        {
+          "name": "Crossfade",
+          "icon": "./assets/icons/lucio/crossfade.png",
+          "lines": [
+            "Cooldown: 6 segundos."
+          ]
+        },
+        {
+          "name": "Crossfade (Speed track)",
+          "icon": "./assets/icons/lucio/crossfade.png",
+          "lines": [
+            "Aumento de velocidad: 25%.",
+            "Sonic Amplifier dispara 3 proyectiles por ráfaga.",
+            "Velocidad de ataque aumenta un 15%.",
+            "Soundwave aplica self-knockback a Lúcio."
+          ]
+        },
+        {
+          "name": "Crossfade (Damage track)",
+          "icon": "./assets/icons/lucio/crossfade.png",
+          "lines": [
+            "Aumento de daño: 25%.",
+            "Duración del aumento de daño: 3 segundos.",
+            "Sonic Amplifier dispara 4 proyectiles por ráfaga."
+          ]
+        },
+        {
+          "name": "Soundwave",
+          "icon": "./assets/icons/lucio/boop.png",
+          "lines": [
+            "Velocidad de self-knockback: 20.",
+            "Cooldown en Speed track: 6 segundos.",
+            "Cooldown en Damage Boost track: 5 segundos.",
+            "Daño: 50 (Damage Boost no afecta el daño de Soundwave)."
+          ]
+        },
+        {
+          "name": "Amp It Up",
+          "icon": "./assets/icons/lucio/ampitup.png",
+          "lines": [
+            "Damage Boost potenciado: 50% de aumento de daño.",
+            "Speed track potenciado: 60% de aumento de velocidad.",
+            "Cooldown: 12 segundos."
+          ]
+        },
+        {
+          "name": "Noise Violation (Ultimate)",
+          "icon": "./assets/icons/lucio/noiseviolation.png",
+          "lines": [
+            "Daño mínimo: 80 (10 m).",
+            "Daño máximo: 125 (5 m).",
+            "Daño crítico: 300.",
+            "Ralentización: 15% (7 m).",
+            "Duración de ralentización: 2.5 segundos."
+          ]
+        }
+      ],
+      "perks": [
+        {
+          "name": "Boopin Time (minor perk)",
+          "icon": "./assets/icons/lucio/boopintime.png",
+          "lines": [
+            "El self-knockback aumenta un 10%."
+          ]
+        },
+        {
+          "name": "Sonic Reload (minor perk)",
+          "icon": "./assets/icons/lucio/sonicreload.png",
+          "lines": [
+            "Usar Soundwave restaura 8 de munición."
+          ]
+        },
+        {
+          "name": "Beat It (major perk)",
+          "icon": "./assets/icons/lucio/beatit.png",
+          "lines": [
+            "Si mantienes presionado el botón de Ultimate, Noise Violation hace 25% menos daño y ya no ralentiza; activarla desde gran altura aumenta mucho la caída y lanza enemigos arriba y afuera al aterrizar."
+          ]
+        },
+        {
+          "name": "Da Capo (major perk)",
+          "icon": "./assets/icons/lucio/dacapo.png",
+          "lines": [
+            "Cada proyectil acertado durante Damage Boost reduce el cooldown restante de Soundwave en 0.25 s, hasta un máximo de 1.5 s por activación."
+          ]
+        }
+      ]
+    },
+    "6v6": {
+      "title": "175 HP",
+      "comment": "Distribución de poder adaptada a los pools de vida del 6v6.",
+      "general": [
+        "Velocidad de movimiento: 6 m/s.",
+        "Hitbox reducida."
+      ],
+      "base_kit": [
+        {
+          "name": "Sonic Amplifier",
+          "icon": "./assets/icons/lucio/sonicamplifier.png",
+          "lines": [
+            "Daño por proyectil: 20.",
+            "Velocidad de proyectil: 60 m/s.",
+            "Multiplicador crítico: x1.5.",
+            "Munición total: 24."
+          ]
+        },
+        {
+          "name": "Crossfade",
+          "icon": "./assets/icons/lucio/crossfade.png",
+          "lines": [
+            "Cooldown: 6 segundos."
+          ]
+        },
+        {
+          "name": "Crossfade (Speed track)",
+          "icon": "./assets/icons/lucio/crossfade.png",
+          "lines": [
+            "Aumento de velocidad: 25%.",
+            "Sonic Amplifier dispara 3 proyectiles por ráfaga.",
+            "Velocidad de ataque aumenta un 15%.",
+            "Soundwave aplica self-knockback a Lúcio."
+          ]
+        },
+        {
+          "name": "Crossfade (Damage track)",
+          "icon": "./assets/icons/lucio/crossfade.png",
+          "lines": [
+            "Aumento de daño: 20%.",
+            "Duración del aumento de daño: 3 segundos.",
+            "Sonic Amplifier dispara 4 proyectiles por ráfaga."
+          ]
+        },
+        {
+          "name": "Soundwave",
+          "icon": "./assets/icons/lucio/boop.png",
+          "lines": [
+            "Velocidad de self-knockback: 22.",
+            "Cooldown en Speed track: 6 segundos.",
+            "Cooldown en Damage Boost track: 5 segundos.",
+            "Daño: 50 (Damage Boost no afecta el daño de Soundwave)."
+          ]
+        },
+        {
+          "name": "Amp It Up",
+          "icon": "./assets/icons/lucio/ampitup.png",
+          "lines": [
+            "Damage Boost potenciado: 40% de aumento de daño.",
+            "Speed track potenciado: 60% de aumento de velocidad.",
+            "Cooldown: 11 segundos."
+          ]
+        },
+        {
+          "name": "Noise Violation (Ultimate)",
+          "icon": "./assets/icons/lucio/noiseviolation.png",
+          "lines": [
+            "Daño mínimo: 75 (10 m).",
+            "Daño máximo: 125 (5 m).",
+            "Daño crítico: 300.",
+            "Ralentización: 20% (7 m).",
+            "Duración de ralentización: 2.5 segundos."
+          ]
+        }
+      ],
+      "perks": [
+        {
+          "name": "Boopin Time (minor perk)",
+          "icon": "./assets/icons/lucio/boopintime.png",
+          "lines": [
+            "El self-knockback aumenta un 15%."
+          ]
+        },
+        {
+          "name": "Sonic Reload (minor perk)",
+          "icon": "./assets/icons/lucio/sonicreload.png",
+          "lines": [
+            "Usar Soundwave restaura 8 de munición."
+          ]
+        },
+        {
+          "name": "Beat It (major perk)",
+          "icon": "./assets/icons/lucio/beatit.png",
+          "lines": [
+            "Si mantienes presionado el botón de Ultimate, Noise Violation hace 25% menos daño y ya no ralentiza; activarla desde gran altura aumenta mucho la caída y lanza enemigos arriba y afuera al aterrizar."
+          ]
+        },
+        {
+          "name": "Da Capo (major perk)",
+          "icon": "./assets/icons/lucio/dacapo.png",
+          "lines": [
+            "Cada proyectil acertado durante Damage Boost reduce el cooldown restante de Soundwave en 0.25 s, hasta un máximo de 1.5 s por activación."
+          ]
+        }
+      ]
+    }
+  }
 }
