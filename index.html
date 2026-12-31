@@ -236,17 +236,18 @@
     }
 
     .ability-btn {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       border: 2px solid var(--border);
       background: #141917;
       color: var(--text);
+      font-size: 16px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      padding: 7px;
       transition: 0.15s ease;
     }
 
@@ -266,12 +267,12 @@
 
     .perk-toggle-btn {
       position: relative;
-      font-size: 22px;
+      font-size: 15px;
       font-weight: 900;
-      font-style: italic;
+      font-style: normal;
       color: var(--accent);
       border-color: rgba(59, 232, 122, 0.55);
-      padding: 11px;
+      padding: 8px;
       overflow: hidden;
     }
 
@@ -279,7 +280,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transform: scale(1.18);
+      transform: scale(1.04);
       filter: brightness(0) saturate(100%) invert(76%) sepia(44%) saturate(1335%) hue-rotate(84deg) brightness(98%) contrast(94%);
     }
 
@@ -316,9 +317,10 @@
     }
 
     .fallback-abbr {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--text);
+      line-height: 1;
     }
 
     .ability-detail {
@@ -332,12 +334,12 @@
     }
 
     .detail-icon {
-      width: 58px;
-      height: 58px;
+      width: 64px;
+      height: 64px;
       border-radius: 12px;
       background: #0d1210;
       border: 1px solid var(--border);
-      padding: 10px;
+      padding: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -534,7 +536,7 @@
     .stats-general {
       list-style: disc;
       padding-left: 20px;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--muted);
       margin-bottom: 18px;
     }
@@ -560,40 +562,41 @@
       background: #0e1311;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 15px 16px;
     }
 
     .stats-item__head {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 12px;
+      margin-bottom: 10px;
     }
 
     .stats-item__icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      padding: 4px;
+      padding: 6px;
       object-fit: contain;
       flex-shrink: 0;
     }
 
     .stats-item__name {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 800;
     }
 
     .stats-item__list {
       list-style: disc;
       padding-left: 18px;
-      font-size: 13px;
-      color: #cfd8d4;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #d6dfdb;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 5px;
     }
 
     .tabs {
@@ -785,8 +788,10 @@
       img.alt = "Perks";
       img.onerror = () => {
         if (img.dataset.fallbackTried) {
-          img.remove();
-          btn.textContent = "P";
+          const span = document.createElement("span");
+          span.className = "fallback-abbr";
+          span.textContent = "P";
+          img.replaceWith(span);
           return;
         }
         img.dataset.fallbackTried = "1";
